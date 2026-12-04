@@ -308,12 +308,14 @@ packages:
 
   '@arcgis/common-components@5.1.15':
     resolution: {integrity: sha512-qpbY9zjN0ijoJt9iTqLbCYJoKb9X+en+LsvOGY5ieRDaTAYZybQPaVbT3Kk5xzTTMAUr/ZQZiikkdgN5igKy8w==}
+    deprecated: This version is no longer supported. Upgrade to @latest
     peerDependencies:
       '@arcgis/core': ^5.1.0
       '@esri/calcite-components': ^5.1.1
 
   '@arcgis/core@5.1.15':
     resolution: {integrity: sha512-VltmcUkz2Y7x6mQPFO6opQEUHq7nxLD9Fi1oOk0EpbELCmaFDxgNMV5T26J2UZxXSH+m9qMzbs3BGtEoAjxX+g==}
+    deprecated: This version is no longer supported. Upgrade to @latest
 
   '@arcgis/lumina@5.1.0-next.124':
     resolution: {integrity: sha512-vVGhN5SEOnsbdHds9sdcDZRrRChaJmqBhluinvSIMoLkRlX0gjsMQO+J/dFcNWI30fjKwn+ETpfzOKqjra+nPA==}
@@ -327,6 +329,7 @@ packages:
 
   '@arcgis/lumina@5.1.15':
     resolution: {integrity: sha512-2chuQrJWzrGYBqt71/7rnYKt2yCPlqlp/AaTPoxBMsXkmz6KSS2iFjkV7hGX1a4PKECT68II52gp7EF/y2YduA==}
+    deprecated: This version is no longer supported. Upgrade to @latest
     peerDependencies:
       '@lit/context': ^1.1.6
       lit: ^3.3.0
@@ -336,6 +339,7 @@ packages:
 
   '@arcgis/map-components@5.1.15':
     resolution: {integrity: sha512-UePwv9tIxhXh1lN/kKN1hnKdK1eSddSfWZd8Qd/UxwNNuJfxH3YYozxpRTKsfVW8aTYGmOnPri6KwtcinstwBA==}
+    deprecated: This version is no longer supported. Upgrade to @latest
     peerDependencies:
       '@arcgis/core': ^5.1.0
       '@esri/calcite-components': ^5.1.1
@@ -5238,8 +5242,8 @@ packages:
   highlight.js@10.7.3:
     resolution: {integrity: sha512-tzcUFauisWKNHaRkN4Wjl/ZA07gENAjFl3J/c480dprkGTg5EQstgaNFqBfUqCq54kZRIEcreTsAgF/m2quD7A==}
 
-  hono@4.13.13:
-    resolution: {integrity: sha512-CQ46U0ZkAGmbT/4UxdzzGJpacP2IeKgY4a5/tOI9AABbpOMfK739wfDXmv1usCk+3RkKj1hQy4/fjhiwa2xlrA==}
+  hono@4.13.23:
+    resolution: {integrity: sha512-OS90dj7dcsftEEWCOef8jRbnHE5lbrOq0hNRqjSyPsOnaGZvvfof1KS05hQNb4kUOCfDq1mG3PmHoX37DMnHQg==}
     engines: {node: '>=16.9.0'}
 
   hosted-git-info@7.0.2:
@@ -8242,7 +8246,7 @@ packages:
       '@vitest/coverage-istanbul': 5.0.5
       '@vitest/coverage-v8': 5.0.5
       '@vitest/ui': 5.0.5
-      happy-dom: '>=20.0.2'
+      happy-dom: '>=20.0.0'
       jsdom: '*'
       vite: '>=6.4.1'
     peerDependenciesMeta:
@@ -9606,9 +9610,9 @@ snapshots:
       protobufjs: 7.6.5
       yargs: 17.7.3
 
-  '@hono/node-server@2.1.5(hono@4.13.13)':
+  '@hono/node-server@2.1.5(hono@4.13.23)':
     dependencies:
-      hono: 4.13.13
+      hono: 4.13.23
 
   '@humanfs/core@0.19.2':
     dependencies:
@@ -10019,9 +10023,9 @@ snapshots:
 
   '@modelcontextprotocol/sdk@1.32.1(supports-color@10.2.2)(zod@4.4.3)':
     dependencies:
-      '@hono/node-server': 2.1.5(hono@4.13.13)
+      '@hono/node-server': 2.1.5(hono@4.13.23)
       ajv: 8.20.0
-      ajv-formats: 3.0.1(ajv@8.20.0)
+      ajv-formats: 3.0.1
       content-type: 1.0.5
       cors: 2.8.6
       cross-spawn: 7.0.6
@@ -10029,7 +10033,7 @@ snapshots:
       eventsource-parser: 3.1.0
       express: 5.2.1(supports-color@10.2.2)
       express-rate-limit: 8.5.2(express@5.2.1(supports-color@10.2.2))
-      hono: 4.13.13
+      hono: 4.13.23
       jose: 6.2.3
       json-schema-typed: 8.0.2
       pkce-challenge: 5.0.1
@@ -11809,8 +11813,8 @@ snapshots:
     optionalDependencies:
       ajv: 8.20.0
 
-  ajv-formats@3.0.1(ajv@8.20.0):
-    optionalDependencies:
+  ajv-formats@3.0.1:
+    dependencies:
       ajv: 8.20.0
 
   ajv@6.15.0:
@@ -13681,7 +13685,7 @@ snapshots:
       '@modelcontextprotocol/sdk': 1.32.1(supports-color@10.2.2)(zod@4.4.3)
       abort-controller: 3.0.0
       ajv: 8.20.0
-      ajv-formats: 3.0.1(ajv@8.20.0)
+      ajv-formats: 3.0.1
       archiver: 7.0.1
       async-lock: 1.4.1
       body-parser: 1.20.6(supports-color@10.2.2)
@@ -14195,7 +14199,7 @@ snapshots:
 
   highlight.js@10.7.3: {}
 
-  hono@4.13.13: {}
+  hono@4.13.23: {}
 
   hosted-git-info@7.0.2:
     dependencies:
