@@ -52,6 +52,34 @@ Scrollable.args = {
   className: 'h-64',
 };
 
+export const VirtualizedRows = {
+  args: {
+    caption: 'Virtualized rows',
+    className: 'h-64',
+    columns: [{ accessorKey: 'name', header: 'Name' }],
+    data: Array.from({ length: 1000 }, (_, index) => ({
+      name: `Site ${index + 1}`,
+    })),
+  },
+  render: (args) => <Table {...args} />,
+};
+
+export const Empty = {
+  args: {
+    caption: 'Empty table',
+    className: 'h-64',
+    columns: [{ accessorKey: 'name', header: 'Name' }],
+    data: [],
+  },
+  render: (args) => <Table {...args} />,
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole('columnheader', { name: /Name/ }),
+    ).toBeVisible();
+    await expect(canvas.queryByRole('cell')).toBeNull();
+  },
+};
+
 export const DefaultSort = Template.bind({});
 DefaultSort.args = {
   columns,

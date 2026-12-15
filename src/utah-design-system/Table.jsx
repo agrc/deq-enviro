@@ -11,13 +11,12 @@ import {
   tableFeatures,
   useTable,
 } from '@tanstack/react-table';
+import { useVirtualizer } from '@tanstack/react-virtual';
 import { ChevronDownIcon, ChevronUpIcon } from 'lucide-react';
 import PropTypes from 'prop-types';
 import { forwardRef, useRef, useState } from 'react';
-import { useVirtual } from 'react-virtual';
 import { twJoin, twMerge } from 'tailwind-merge';
 
-// note: I tried v3 beta of react-virtual but it didn't quite work
 const features = tableFeatures({
   columnSizingFeature,
   columnResizingFeature,
@@ -49,15 +48,17 @@ function InnerTable(
   });
 
   const parentRef = useRef();
-  const rowVirtualizer = useVirtual({
-    size: data.length,
-    parentRef,
+  const { rows } = getRowModel();
+  const rowVirtualizer = useVirtualizer({
+    count: rows.length,
+    getScrollElement: () => parentRef.current,
+    estimateSize: () => 50,
     overscan: 10,
   });
-  const { rows } = getRowModel();
 
   // Ref: https://tanstack.com/table/v8/docs/examples/react/virtualized-rows
-  const { virtualItems: virtualRows, totalSize } = rowVirtualizer;
+  const virtualRows = rowVirtualizer.getVirtualItems();
+  const totalSize = rowVirtualizer.getTotalSize();
   const paddingTop = virtualRows.length > 0 ? virtualRows?.[0]?.start || 0 : 0;
   const paddingBottom =
     virtualRows.length > 0
@@ -95,9 +96,9 @@ function InnerTable(
                       <div
                         className={twJoin(
                           header.column.getCanSort() &&
-                            'flex cursor-pointer select-none items-center justify-between',
+                            'flex cursor-pointer items-center justify-between select-none',
                           header.column.getIsSorted() &&
-                            'before:content=[""] text-primary before:absolute before:-bottom-1 before:left-0 before:z-10 before:block before:h-2 before:w-full before:rounded-full before:bg-primary',
+                            'before:content=[""] text-primary before:bg-primary before:absolute before:-bottom-1 before:left-0 before:z-10 before:block before:h-2 before:w-full before:rounded-full',
                         )}
                         onClick={header.column.getToggleSortingHandler()}
                       >
@@ -122,7 +123,7 @@ function InnerTable(
                         <button
                           onMouseDown={header.getResizeHandler()}
                           onTouchStart={header.getResizeHandler()}
-                          className="user-select-none absolute right-0 top-0 h-full w-1.5 cursor-col-resize touch-none hover:bg-slate-200"
+                          className="user-select-none absolute top-0 right-0 h-full w-1.5 cursor-col-resize touch-none hover:bg-slate-200"
                           tabIndex={0}
                           aria-label="Resize column"
                         />
@@ -145,6 +146,8 @@ function InnerTable(
               return (
                 <tr
                   key={virtualRow.key}
+                  data-index={virtualRow.index}
+                  ref={rowVirtualizer.measureElement}
                   className={twJoin(
                     'group/row border-y border-y-slate-300',
                     // using the even pseudo-class doesn't work since the virtualizer is always changing the rendered rows

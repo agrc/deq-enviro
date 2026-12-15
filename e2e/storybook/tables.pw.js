@@ -50,6 +50,59 @@ test('Table sorts visible rows and hides the ID column', async ({ page }) => {
   ]);
 });
 
+test('Table virtualizes rows while scrolling to the end and back', async ({
+  page,
+}) => {
+  await openStory(page, 'utah-design-system-table--virtualized-rows');
+  const table = page.getByRole('table', { name: 'Virtualized rows' });
+  const scroller = table.locator('..');
+  const rows = table
+    .locator('tbody tr')
+    .filter({ has: page.locator('td[title]') });
+
+  await expect(
+    table.getByRole('cell', { name: 'Site 1', exact: true }),
+  ).toBeVisible();
+  expect(await rows.count()).toBeLessThan(100);
+
+  await scroller.evaluate((element) => {
+    element.scrollTop = element.scrollHeight / 2;
+  });
+  await expect
+    .poll(async () => {
+      const titles = await rows.locator('td[title]').allTextContents();
+      return titles.some((title) => {
+        const index = Number(title.replace('Site ', ''));
+        return index > 100 && index < 900;
+      });
+    })
+    .toBe(true);
+
+  await scroller.evaluate((element) => {
+    element.scrollTop = element.scrollHeight;
+  });
+  await expect(
+    table.getByRole('cell', { name: 'Site 1000', exact: true }),
+  ).toBeVisible();
+  await expect(
+    table.getByRole('cell', { name: 'Site 1', exact: true }),
+  ).toHaveCount(0);
+  expect(await rows.count()).toBeLessThan(100);
+
+  await scroller.evaluate((element) => {
+    element.scrollTop = 0;
+  });
+  await expect(
+    table.getByRole('cell', { name: 'Site 1', exact: true }),
+  ).toBeVisible();
+});
+
+test('Table renders an empty result set', async ({ page }) => {
+  await openStory(page, 'utah-design-system-table--empty');
+  await expect(page.getByRole('table', { name: 'Empty table' })).toBeVisible();
+  await expect(page.getByRole('cell')).toHaveCount(0);
+});
+
 test('SimpleTable renders its headers and rows', async ({ page }) => {
   await openStory(page, 'utah-design-system-simpletable--default');
   await expect(
