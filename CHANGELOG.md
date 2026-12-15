@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.0-rc.6](https://github.com/agrc/deq-enviro/compare/v2.1.9...v2.2.0-rc.6) (2026-12-15)
+
+
+### Bug Fixes
+
+* update qualtrics survey embed code ([608da99](https://github.com/agrc/deq-enviro/commit/608da998453431913c1c6ce58f4d45f093621eea))
+
 ## [2.1.9](https://github.com/agrc/deq-enviro/compare/v2.1.8...v2.1.9) (2026-11-05)
 
 
