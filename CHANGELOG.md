@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.2.0-rc.7](https://github.com/agrc/deq-enviro/compare/v2.2.0-rc.6...v2.2.0-rc.7) (2026-12-15)
+
+
+### Bug Fixes
+
+* allow qualtrics form request ([9be72b6](https://github.com/agrc/deq-enviro/commit/9be72b699b2f728059c81fad6bdd13c1d4d693e3))
+* implement DEQ new branding ([2057893](https://github.com/agrc/deq-enviro/commit/2057893daed1f66360b97055e4dff76a6f41198b))
+
 ## [2.2.0-rc.6](https://github.com/agrc/deq-enviro/compare/v2.1.9...v2.2.0-rc.6) (2026-12-15)
 
 
