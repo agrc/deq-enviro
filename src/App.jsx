@@ -44,7 +44,7 @@ function App() {
       ],
       footer: null,
       logo: {
-        imageUrl: '/deq_logo.png',
+        imageUrl: '/deq_logo.svg',
       },
       mainMenu: false,
       skipLinkUrl: '#main-content',

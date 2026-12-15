@@ -36,7 +36,7 @@ export default function RadioGroup({
               className={twJoin(
                 'rounded-full p-1',
                 !item.disabled &&
-                  'group-active:bg-slate-200 group-hover:bg-slate-200 group-focus:bg-slate-200',
+                  'group-active:bg-primary/10 group-hover:bg-primary/10 group-focus:bg-primary/10',
               )}
             >
               <RadixRadioGroup.Item
@@ -54,7 +54,7 @@ export default function RadioGroup({
                   className={twJoin(
                     'after:block after:h-4 after:w-4',
                     'after:rounded-full after:content-[""]',
-                    'after:border-4 after:border-slate-500',
+                    'after:border-4 after:border-primary',
                   )}
                 />
               </RadixRadioGroup.Item>

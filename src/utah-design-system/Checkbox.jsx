@@ -24,7 +24,7 @@ export default function Checkbox({
           className={twJoin(
             'rounded-full p-1',
             !disabled &&
-              'group-active:bg-slate-200 group-hover:bg-slate-200 group-focus:bg-slate-200',
+              'group-active:bg-primary/10 group-hover:bg-primary/10 group-focus:bg-primary/10',
           )}
         >
           <RadixCheckbox.Root
@@ -39,7 +39,7 @@ export default function Checkbox({
               'flex h-4 w-4 items-center justify-center rounded border',
               disabled
                 ? 'border-slate-300 bg-slate-50 data-[state=checked]:bg-slate-300 data-[state=checked]:text-white'
-                : 'border-slate-500 bg-white data-[state=checked]:bg-slate-500 data-[state=checked]:text-white',
+                : 'border-slate-500 bg-white data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-white',
             )}
           >
             <RadixCheckbox.Indicator>

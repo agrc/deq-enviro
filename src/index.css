@@ -36,6 +36,40 @@ body {
   z-index: 1;
 }
 
+@media screen and (max-width: 768px) {
+  .utah-design-system.utds-header {
+    height: auto;
+    min-height: 60px;
+  }
+
+  .utah-design-system .utds-title-wrapper {
+    min-width: 0;
+    gap: var(--spacing-2xs);
+    padding-inline: var(--spacing-3xs);
+  }
+
+  .utah-design-system .utds-title-wrapper__logo {
+    flex: 0 0 clamp(6rem, 24vw, 9.5rem);
+    min-width: 0;
+  }
+
+  .utah-design-system .utds-title-wrapper__logo img[src*='.svg'] {
+    width: 100%;
+    height: auto;
+    max-height: 2.75rem;
+  }
+
+  .utah-design-system .utds-title-wrapper__title {
+    flex: 1 1 0;
+    min-width: 0;
+    margin-top: 0;
+    font-size: clamp(1rem, 3.2vw, 1.3rem);
+    line-height: 1.1;
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
+
 /* overwrite calcite fonts */
 :root {
   font-family: 'Source Sans Pro', 'Helvetica Neue', sans-serif;
