@@ -2,6 +2,8 @@
   "extends": "@ugrc/tsconfigs/browser",
   "include": ["src", "functions"],
   "compilerOptions": {
-    "jsx": "react"
+    "jsx": "react",
+    "rootDir": ".",
+    "types": ["node", "react", "vite/client"]
   }
 }

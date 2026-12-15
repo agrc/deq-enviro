@@ -3,6 +3,8 @@
   "include": ["vite.config.js"],
   "compilerOptions": {
     "allowJs": true,
-    "checkJs": true
+    "checkJs": true,
+    "rootDir": ".",
+    "types": ["node"]
   }
 }
