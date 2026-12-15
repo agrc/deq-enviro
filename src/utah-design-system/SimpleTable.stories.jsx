@@ -1,3 +1,4 @@
+import { expect } from 'storybook/test';
 import SimpleTable from './SimpleTable';
 
 export default {
@@ -261,3 +262,25 @@ export const Default = () => (
     />
   </div>
 );
+
+Default.play = async ({ canvas }) => {
+  await expect(
+    canvas.getByRole('columnheader', { name: 'FACILITYID' }),
+  ).toBeVisible();
+  await expect(canvas.getAllByRole('row')).toHaveLength(data.length + 1);
+  await expect(canvas.getAllByText('2697')).toHaveLength(data.length);
+};
+
+export const HiddenHeaders = () => (
+  <SimpleTable
+    data={[{ field: 'Facility', value: 'Example facility' }]}
+    columns={[{ accessorKey: 'field' }, { accessorKey: 'value' }]}
+    caption="Attributes"
+    hideHeaders
+  />
+);
+
+HiddenHeaders.play = async ({ canvas }) => {
+  await expect(canvas.queryByRole('columnheader')).toBeNull();
+  await expect(canvas.getByText('Example facility')).toBeVisible();
+};

@@ -1,14 +1,15 @@
 import '@dotenvx/dotenvx/config';
-import admin from 'firebase-admin';
+import { initializeApp } from 'firebase-admin/app';
+import { getRemoteConfig } from 'firebase-admin/remote-config';
 import fs from 'fs';
 import auth from '../functions/common/auth.js';
 
-admin.initializeApp(JSON.parse(process.env.VITE_FIREBASE_CONFIG));
+initializeApp(JSON.parse(process.env.VITE_FIREBASE_CONFIG));
 
 async function main() {
   await auth(['https://www.googleapis.com/auth/firebase.remoteconfig']);
 
-  const remoteConfig = admin.remoteConfig();
+  const remoteConfig = getRemoteConfig();
 
   console.log('fetching template');
   const template = await remoteConfig.getTemplate();

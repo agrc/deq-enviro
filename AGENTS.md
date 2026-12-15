@@ -45,8 +45,18 @@ The pull-request workflow runs these checks:
 ```sh
 pnpm test --run
 pnpm run lint
+pnpm exec playwright install chromium
+pnpm test:e2e
 cd cloudrun && docker build . --target dev -t download && docker run --rm download pytest
 ```
+
+Browser tests start their own Vite and Storybook servers on ports 4173 and 6006;
+both ports must be free. `e2e/**/*.pw.js` uses Playwright rather than Vitest.
+Run `pnpm test:e2e --project=app` or `--project=storybook` to select a suite.
+The tests provide a fake Firebase config, use checked-in Remote Config defaults
+and mock the searched ArcGIS layer; external services and basemap rendering are
+not tested. Storybook tests wait for its story-finished status, including play
+function failures. CI installs Chromium with OS dependencies and runs both suites.
 
 The preview workflow builds with `pnpm run build:stage`; production releases use `pnpm run build:prod`. Both build scripts update remote-config defaults first, so they require a root `.env` populated with `VITE_FIREBASE_CONFIG` (see `.env.template`) and Google credentials available through Application Default Credentials. The stage build also builds Storybook. For local builds that do not need a remote-config refresh, use `pnpm run build`.
 

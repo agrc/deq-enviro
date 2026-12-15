@@ -1,7 +1,10 @@
 import {
+  columnSizingFeature,
+  columnVisibilityFeature,
   flexRender,
-  getCoreRowModel,
-  useReactTable,
+  rowSortingFeature,
+  tableFeatures,
+  useTable,
 } from '@tanstack/react-table';
 import PropTypes from 'prop-types';
 import { twJoin } from 'tailwind-merge';
@@ -9,6 +12,12 @@ import { twJoin } from 'tailwind-merge';
 /** Component for rendering a simple table with data */
 
 /** Component for rendering a simple table with data */
+const features = tableFeatures({
+  columnSizingFeature,
+  columnVisibilityFeature,
+  rowSortingFeature,
+});
+
 function SimpleTable({
   caption,
   className,
@@ -17,10 +26,10 @@ function SimpleTable({
   hideHeaders,
   ...props
 }) {
-  const { getHeaderGroups, getRowModel } = useReactTable({
+  const { getHeaderGroups, getRowModel } = useTable({
+    features,
     columns,
     data,
-    getCoreRowModel: getCoreRowModel(),
     ...props,
   });
 

@@ -25,6 +25,8 @@ dist-ssr
 .env
 
 coverage/
+playwright-report/
+test-results/
 functions/functions-key-dev.json
 
 # esri assets

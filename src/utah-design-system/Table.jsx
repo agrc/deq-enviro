@@ -1,8 +1,15 @@
 import {
+  columnResizingFeature,
+  columnSizingFeature,
+  columnVisibilityFeature,
+  createSortedRowModel,
   flexRender,
-  getCoreRowModel,
-  getSortedRowModel,
-  useReactTable,
+  rowSortingFeature,
+  sortFn_alphanumeric,
+  sortFn_datetime,
+  sortFn_text,
+  tableFeatures,
+  useTable,
 } from '@tanstack/react-table';
 import { ChevronDownIcon, ChevronUpIcon } from 'lucide-react';
 import PropTypes from 'prop-types';
@@ -11,6 +18,18 @@ import { useVirtual } from 'react-virtual';
 import { twJoin, twMerge } from 'tailwind-merge';
 
 // note: I tried v3 beta of react-virtual but it didn't quite work
+const features = tableFeatures({
+  columnSizingFeature,
+  columnResizingFeature,
+  columnVisibilityFeature,
+  rowSortingFeature,
+  sortedRowModel: createSortedRowModel(),
+  sortFns: {
+    alphanumeric: sortFn_alphanumeric,
+    datetime: sortFn_datetime,
+    text: sortFn_text,
+  },
+});
 
 /** InnerTable */
 function InnerTable(
@@ -18,13 +37,10 @@ function InnerTable(
   forwardedRef,
 ) {
   const [sorting, setSorting] = useState(props?.initialState?.sorting ?? []);
-  const { getHeaderGroups, getRowModel } = useReactTable({
+  const { getHeaderGroups, getRowModel } = useTable({
+    features,
     columns,
     data,
-    // @ts-expect-error - Type checking bypass needed
-    getCoreRowModel: getCoreRowModel(),
-    // @ts-expect-error - Type checking bypass needed
-    getSortedRowModel: getSortedRowModel(),
     state: {
       sorting,
     },

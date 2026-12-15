@@ -56,6 +56,19 @@ Most updates are taken care of via the config spreadsheet.
 
 ## Local Development
 
+### Browser tests
+
+Install the browser once with `pnpm exec playwright install chromium`, then run
+`pnpm test:e2e`. The runner starts Vite and Storybook on ports 4173 and 6006;
+both ports must be free. Tests use a fake Firebase config and the application
+search mocks external services, so no credentials or emulators are needed.
+The map basemap and live services are not tested.
+
+Add app tests as `e2e/**/*.pw.js` and Storybook tests under
+`e2e/storybook/**/*.pw.js`. Run either suite with `pnpm test:e2e --project=app`
+or `pnpm test:e2e --project=storybook`. Pull requests run both in Chromium;
+failed CI runs upload Playwright reports and traces.
+
 ### Secrets & Environment Variables
 
 1. Copy the `.env.example` file to `.env` and fill in the values.

@@ -1,11 +1,12 @@
-import admin from 'firebase-admin';
+import { initializeApp } from 'firebase-admin/app';
+import { getRemoteConfig } from 'firebase-admin/remote-config';
 import { google } from 'googleapis';
 import got from 'got';
 import auth from './common/auth.js';
 import { fieldConfigs, fieldKeys, fieldNames } from './common/config.js';
 import { schemas } from './common/validation.js';
 
-admin.initializeApp();
+initializeApp();
 
 export function arraysToObjects(arrays, skipFields = []) {
   const [keys, ...values] = arrays;
@@ -370,7 +371,7 @@ async function updateRemoteConfigs(
   relatedTables,
   relationshipClasses,
 ) {
-  const remoteConfig = admin.remoteConfig();
+  const remoteConfig = getRemoteConfig();
 
   console.log('fetching template');
   const template = await remoteConfig.getTemplate();

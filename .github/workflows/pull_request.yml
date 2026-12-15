@@ -49,10 +49,48 @@ jobs:
           docker build . --target dev -t download
           docker run --rm download pytest
 
+  test-browser:
+    name: Browser tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: ⬇️ Set up code
+        uses: actions/checkout@v7.0.1
+
+      - name: 📦 Setup PNPM
+        uses: pnpm/action-setup@v6
+        with:
+          version: 11
+
+      - name: ⎔ Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: pnpm
+
+      - name: 📥 Download dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: 🌐 Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: 🧪 Run browser tests
+        run: pnpm test:e2e
+
+      - name: 📋 Upload browser report
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+
   deploy-preview:
     name: Firebase preview
     runs-on: ubuntu-latest
-    needs: [test-unit]
+    needs: [test-unit, test-browser]
     if: ${{ github.event.sender.type == 'User' }}
     environment:
       name: dev
