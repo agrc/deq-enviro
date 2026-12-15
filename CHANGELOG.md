@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.2.0-rc.8](https://github.com/agrc/deq-enviro/compare/v2.2.0-rc.7...v2.2.0-rc.8) (2026-12-15)
+
+
+### Dependencies
+
+* bump safe NPM deps ([78b4153](https://github.com/agrc/deq-enviro/commit/78b41533194f5f3747b73eef117376f6a0323138))
+* major bump NPM deps 🎄 ([3d39ab2](https://github.com/agrc/deq-enviro/commit/3d39ab268aa05b6a4e534e86e2ccce68ef69ef45))
+* replace deprecated react-virtual package ([34012f7](https://github.com/agrc/deq-enviro/commit/34012f780b37a2a4b13f94de8128135cb924d5cc))
+* Typescript v5 -&gt; v6 ([6db35ce](https://github.com/agrc/deq-enviro/commit/6db35ce02e28c93cfed0d92265e49958325bc2b3))
+
 ## [2.2.0-rc.7](https://github.com/agrc/deq-enviro/compare/v2.2.0-rc.6...v2.2.0-rc.7) (2026-12-15)
 
 
