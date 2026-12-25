@@ -308,12 +308,14 @@ packages:
 
   '@arcgis/common-components@5.1.15':
     resolution: {integrity: sha512-qpbY9zjN0ijoJt9iTqLbCYJoKb9X+en+LsvOGY5ieRDaTAYZybQPaVbT3Kk5xzTTMAUr/ZQZiikkdgN5igKy8w==}
+    deprecated: This version is no longer supported. Upgrade to @latest
     peerDependencies:
       '@arcgis/core': ^5.1.0
       '@esri/calcite-components': ^5.1.1
 
   '@arcgis/core@5.1.15':
     resolution: {integrity: sha512-VltmcUkz2Y7x6mQPFO6opQEUHq7nxLD9Fi1oOk0EpbELCmaFDxgNMV5T26J2UZxXSH+m9qMzbs3BGtEoAjxX+g==}
+    deprecated: This version is no longer supported. Upgrade to @latest
 
   '@arcgis/lumina@5.1.0-next.124':
     resolution: {integrity: sha512-vVGhN5SEOnsbdHds9sdcDZRrRChaJmqBhluinvSIMoLkRlX0gjsMQO+J/dFcNWI30fjKwn+ETpfzOKqjra+nPA==}
@@ -327,6 +329,7 @@ packages:
 
   '@arcgis/lumina@5.1.15':
     resolution: {integrity: sha512-2chuQrJWzrGYBqt71/7rnYKt2yCPlqlp/AaTPoxBMsXkmz6KSS2iFjkV7hGX1a4PKECT68II52gp7EF/y2YduA==}
+    deprecated: This version is no longer supported. Upgrade to @latest
     peerDependencies:
       '@lit/context': ^1.1.6
       lit: ^3.3.0
@@ -336,6 +339,7 @@ packages:
 
   '@arcgis/map-components@5.1.15':
     resolution: {integrity: sha512-UePwv9tIxhXh1lN/kKN1hnKdK1eSddSfWZd8Qd/UxwNNuJfxH3YYozxpRTKsfVW8aTYGmOnPri6KwtcinstwBA==}
+    deprecated: This version is no longer supported. Upgrade to @latest
     peerDependencies:
       '@arcgis/core': ^5.1.0
       '@esri/calcite-components': ^5.1.1
@@ -3267,8 +3271,8 @@ packages:
   '@vaadin/checkbox@25.1.9':
     resolution: {integrity: sha512-SM21L03RTSdiZfW0Wo/0ydyAXeo/9PixL6ZUovMetMMZjTQo39yNUnsjVnKkn3BruKKjeKDr96N0827xIu/HYA==}
 
-  '@vaadin/component-base@25.1.9':
-    resolution: {integrity: sha512-oh/rUhp0J0Ara3C66+ZPv9V8UOylB1Wy5ThOdy0bdmrB2gI0nCL4m3Dn26WKClQFyZsPpEMCskp3LZcUG3Eavg==}
+  '@vaadin/component-base@25.1.15':
+    resolution: {integrity: sha512-4AjTTaHkuDNx9MCjqU2HGLnOenUSCAnvO1jpEqoRtLARayXFrdSqbTm80RB4m7C1QuVIKB2xb4KUGgx5fExQvw==}
 
   '@vaadin/field-base@25.1.9':
     resolution: {integrity: sha512-XOkahGBz3+QBfXFQAMPFQVAk0IYuYv8jhoqcsTztIbQTrkZ4kJ3ivXnniqwvvpkoD9ch4jP8rdYhSCnMXxWzwQ==}
@@ -6261,6 +6265,7 @@ packages:
   marked-terminal@7.3.0:
     resolution: {integrity: sha512-t4rBvPsHc57uE/2nJOLmMbZCQ4tgAccAED3ngXQqW6g+TxA488JzJ+FK3lQkzBQOI1mRV/r/Kq+1ZlJ4D0owQw==}
     engines: {node: '>=16.0.0'}
+    deprecated: Contains a bug, please upgrade to 7.3.1
     peerDependencies:
       marked: '>=1 <16'
 
@@ -8242,7 +8247,7 @@ packages:
       '@vitest/coverage-istanbul': 5.0.5
       '@vitest/coverage-v8': 5.0.5
       '@vitest/ui': 5.0.5
-      happy-dom: '>=20.0.2'
+      happy-dom: '>=20.0.0'
       jsdom: '*'
       vite: '>=6.4.1'
     peerDependenciesMeta:
@@ -10021,7 +10026,7 @@ snapshots:
     dependencies:
       '@hono/node-server': 2.1.5(hono@4.13.13)
       ajv: 8.20.0
-      ajv-formats: 3.0.1(ajv@8.20.0)
+      ajv-formats: 3.0.1
       content-type: 1.0.5
       cors: 2.8.6
       cross-spawn: 7.0.6
@@ -11645,19 +11650,19 @@ snapshots:
   '@vaadin/a11y-base@25.1.9':
     dependencies:
       '@open-wc/dedupe-mixin': 1.4.0
-      '@vaadin/component-base': 25.1.9
+      '@vaadin/component-base': 25.1.15
       lit: 3.3.3
 
   '@vaadin/checkbox@25.1.9':
     dependencies:
       '@open-wc/dedupe-mixin': 1.4.0
       '@vaadin/a11y-base': 25.1.9
-      '@vaadin/component-base': 25.1.9
+      '@vaadin/component-base': 25.1.15
       '@vaadin/field-base': 25.1.9
       '@vaadin/vaadin-themable-mixin': 25.1.9
       lit: 3.3.3
 
-  '@vaadin/component-base@25.1.9':
+  '@vaadin/component-base@25.1.15':
     dependencies:
       '@open-wc/dedupe-mixin': 1.4.0
       '@vaadin/vaadin-development-mode-detector': 2.0.7
@@ -11668,7 +11673,7 @@ snapshots:
     dependencies:
       '@open-wc/dedupe-mixin': 1.4.0
       '@vaadin/a11y-base': 25.1.9
-      '@vaadin/component-base': 25.1.9
+      '@vaadin/component-base': 25.1.15
       lit: 3.3.3
 
   '@vaadin/grid@25.1.9':
@@ -11676,7 +11681,7 @@ snapshots:
       '@open-wc/dedupe-mixin': 1.4.0
       '@vaadin/a11y-base': 25.1.9
       '@vaadin/checkbox': 25.1.9
-      '@vaadin/component-base': 25.1.9
+      '@vaadin/component-base': 25.1.15
       '@vaadin/lit-renderer': 25.1.9
       '@vaadin/text-field': 25.1.9
       '@vaadin/vaadin-themable-mixin': 25.1.9
@@ -11684,7 +11689,7 @@ snapshots:
 
   '@vaadin/input-container@25.1.9':
     dependencies:
-      '@vaadin/component-base': 25.1.9
+      '@vaadin/component-base': 25.1.15
       '@vaadin/vaadin-themable-mixin': 25.1.9
       lit: 3.3.3
 
@@ -11696,7 +11701,7 @@ snapshots:
     dependencies:
       '@open-wc/dedupe-mixin': 1.4.0
       '@vaadin/a11y-base': 25.1.9
-      '@vaadin/component-base': 25.1.9
+      '@vaadin/component-base': 25.1.15
       '@vaadin/field-base': 25.1.9
       '@vaadin/input-container': 25.1.9
       '@vaadin/vaadin-themable-mixin': 25.1.9
@@ -11707,7 +11712,7 @@ snapshots:
   '@vaadin/vaadin-themable-mixin@25.1.9':
     dependencies:
       '@open-wc/dedupe-mixin': 1.4.0
-      '@vaadin/component-base': 25.1.9
+      '@vaadin/component-base': 25.1.15
       lit: 3.3.3
 
   '@vaadin/vaadin-usage-statistics@2.1.3':
@@ -11809,8 +11814,8 @@ snapshots:
     optionalDependencies:
       ajv: 8.20.0
 
-  ajv-formats@3.0.1(ajv@8.20.0):
-    optionalDependencies:
+  ajv-formats@3.0.1:
+    dependencies:
       ajv: 8.20.0
 
   ajv@6.15.0:
@@ -13681,7 +13686,7 @@ snapshots:
       '@modelcontextprotocol/sdk': 1.32.1(supports-color@10.2.2)(zod@4.4.3)
       abort-controller: 3.0.0
       ajv: 8.20.0
-      ajv-formats: 3.0.1(ajv@8.20.0)
+      ajv-formats: 3.0.1
       archiver: 7.0.1
       async-lock: 1.4.1
       body-parser: 1.20.6(supports-color@10.2.2)
